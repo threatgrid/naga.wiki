@@ -97,7 +97,7 @@ Queries are based on `patterns` with the results being projected to only use the
 `patterns` is a seq of either 3 element patterns, or a list which contains a filtering operation.
 
 #### list
-An operation that returns a truthy value. This filters results to only include those where the value is truthy. For instance, `'(= ?x 5)` will return `true` when `?x` is 5, and only those bindings will end up in the result.
+An operation that returns a truthy value. This filters results to only include those where the value is truthy. For instance, `'(> ?x 3)` will return `true` when `?x` is greater than 3, and only those bindings will end up in the result.
 
 #### pattern
 A seq with values and variables in it. Variables are symbols that start with the `?` character.
