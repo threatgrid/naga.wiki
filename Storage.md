@@ -19,6 +19,15 @@ e.g.
 (naga.store/registry.storage! :datomic create-datomic-store)
 ```
 
+# Retrieving Contents
+The entire contents of the storage can be retrieved with a call to a single function:
+
+Namespace: `naga.store`  
+Function:  
+&nbsp;&nbsp;`(retrieve-contents store)`
+
+Returns the contents of the `store` as a seq of vectors containing `[entity attribute value]` data.
+
 # Storage Protocol
 The storage protocol contains a set of basic operations required for all storage types. Many of these are expected to be simple wrappers or stubs for most graph stores. Implementations are not expected to be stateful. Functions that change the state of storage all return a storage object, which the implementor may choose to be the same object as the original, with modified state.
 
