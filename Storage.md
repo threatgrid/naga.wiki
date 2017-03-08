@@ -90,7 +90,7 @@ Similar to `resolve-pattern`, but this returns the count of the results. This ca
 Most databases have an operation to perform this counting directly, which will be more efficient than this approach.
 
 ## `(query store output-patterns patterns)`
-This performs a full query against the storage.
+This performs a full query against the storage. The API is loosely based on [Datomic queries](http://docs.datomic.com/query.html).
 
 Queries are based on `patterns` with the results being projected to only use the variables in the `output-patterns`.
 
