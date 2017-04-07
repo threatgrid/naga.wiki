@@ -1,5 +1,5 @@
 # Naga
-Naga is a forward chaining production rules engine, build on graph databases.
+Naga is a forward chaining production rules engine, built on graph databases.
 
 ## Overview
 Naga is a rules engine based on a variation of the [RETE Algorithm](https://en.wikipedia.org/wiki/Rete_algorithm). The variation here is that instead of using memory for the Alpha and Beta memory nodes in the network, it uses database indexes to identify the data associated with the nodes. Counting of pattern resolutions is used to perform "semi-naïve evaluation", evaluating when rules need to be executed, which substitutes for the memory update triggers in the traditional RETE approach.
