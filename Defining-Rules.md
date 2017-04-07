@@ -44,12 +44,3 @@ Examples:
 ```clojure
 (rule [[$b :parent $cid]] [[$a :sibling $b] [$b :id $bin] [$a :parent $cid] [$c :id $cid]])
 ```
-```clojure
-(r "New COA"
-   [%e :type "coa"] [%e :description "Blocking Bad Observable"] [%e :source "Naga"] [%e :target $o1]
-   :- [$s :type "sighting"] [$s :observables $obs] [$obs :naga/contains $o]
-      [$o :type $t] [$o :value $v]
-      [$o2 :type $t] [$o2 :value $v]
-      [$verdict :observable $o2] [$verdict :type "verdict"]
-      [$verdict :disposition_name "Malicious"])
-```
