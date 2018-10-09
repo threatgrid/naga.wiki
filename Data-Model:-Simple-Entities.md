@@ -1,9 +1,10 @@
 # Simple Entity Examples
 ## Single Entity
-This simple document may be imported in the API:
+This simple JSON document may be imported in the API:
 
 ```
-[{"string_data": "A string", "number_data": 5}]
+[{"string_data": "A string",
+  "number_data": 5}]
 ```
 
 The resulting graph tuples will be:
@@ -24,9 +25,12 @@ number_data(mem/node-0001, 5).
 A JSON document with 3 simple objects:
 
 ```
-[{"string_data": "A string", "number_data": 5}
- {"string_data": "second entity", "number_data": 6}
- {"id": "0000-1234-5678", "label": "third"}]
+[{"string_data": "A string",
+  "number_data": 5}
+ {"string_data": "second entity",
+  "number_data": 6}
+ {"id": "0000-1234-5678",
+  "label": "third"}]
 ```
 
 Resulting graph tuples:
