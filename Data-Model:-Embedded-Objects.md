@@ -29,9 +29,11 @@ value(mem/node-0002, 1).
 Embedded arrays in JSON are formed from entities that form a linked list. Each entity is given its own ID. The linked list properties are:
 - `:naga/first` - the value at that position in the list
 - `:naga/rest` - the reference to the next element of the list. If missing then the entity is the final one in the list.
-- `:naga/contains` - indicates all other elements in the list.
+- `:naga/contains` - indicates all values in the list.
 
-The `:naga/contains` property only appears on the first element of the list, and links the first element of the list to every other element. It represents the _transitive closure_ of the `:naga/rest` property. This provides an easy way to reference every member of the list without having to specify a list position. Note that this is the only property in the Naga data model that has multiple values for a single entity.
+The `:naga/contains` property only appears on the first element of the list, and links the first element of the list to every value. It represents the _transitive closure_ of the `:naga/rest` property followed by `:naga/first`. This provides an easy way to reference every member of the list without having to specify a list position. Note that this is the only property in the Naga data model that has multiple values for a single entity.
+
+*Note:* If the graph database only supports typed properties, then the `:naga/first` and `:naga/contains` properties will be replaced with specific ones for each type. e.g. Datomic uses `:naga/first-l` for long values and `:naga/first-s` for strings. It should not be necessary to use these variations explicitly, as the query engine will translate automatically. See [Datomic](https://github.com/threatgrid/naga/wiki/Datomic) for details.
 
 ```
 [{"string_data": "A string",
