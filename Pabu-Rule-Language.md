@@ -19,7 +19,7 @@ Each rule is written as a head and body:
 
 _head_ **:-** _body_ **.**
 
-Each of head and body contain a comma separated sequence of binary predicates. These predicates are of the form:
+Each of head and body contain a comma separated sequence of binary predicates. The body may also contain filters. Predicates are of the form:
 
 _attribute_ **(** _entity_, _value_ **)**
 
@@ -27,8 +27,19 @@ Any of these three elements (attribute, entity, or value) can be an exact value 
 
 A variable in the body of a horn clause will be filled in with values from any statements in the graph that match the body. A variable in the head of a horn clause will use whatever values were matched from the body.
 
+### Filters
+Filters are a way to remove matches that are not required. A common filter is used to remove duplicates from entities that share attributes. This is done with the `!=` operator. Clojure expressions can also be used.
+
+The form of a filter is either:
+
+_variable_or_value_ *!=* _variable_or_value_
+
+or:
+
+*(* _operator_ _variable_or_value_ _variable_or_value_ *)*
+
 # Body
-The body of a clause contains a series of predicates that are to be matched against the graph, using conjunctions (meaning the semantics of AND. This just means that everything has to be bound the same way at the same time). This forms _bindings_ on the variables in the predicates. When a variable is mentioned more than once, then all mentions of that variable must be the same for a given binding.
+The body of a clause contains a series of predicates and filters that are to be matched against the graph, using conjunctions (meaning the semantics of AND. This just means that everything has to be bound the same way at the same time). This forms _bindings_ on the variables in the predicates. When a variable is mentioned more than once, then all mentions of that variable must be the same for a given binding.
 
 ## Example 1
 The following statements:
@@ -170,4 +181,74 @@ Which is the same as the generated graph tuples:
 :anon3 :lastName "Maisel"
 :anon3 :status :married
 :mrs_maisel :husband :anon3
+```
+
+## Example 4
+This demonstrates how to use filtering to remove unwanted matches in the following data:
+
+```
+:anne :firstName "Anne"
+:anne :parent :patrick
+:emily :firstName "Emily"
+:emily :parent :patrick
+:charlotte :firstName "Charlotte"
+:charlotte :parent :patrick
+:patrick :firstName "Patrick"
+:patrick :lastName "Brontë"
+```
+
+The equivalent predicates are:
+
+```
+firstName(anne, "Anne").
+parent(anne, patrick).
+firstName(emily, "Emily").
+parent(emily, patrick).
+firstName(charlotte, "Charlotte").
+parent(charlotte, patrick).
+firstName(patrick, "Patrick").
+lastName(patrick, "Brontë").
+```
+
+Using a simple approach, the following may be written.
+```
+sister(Sister1, Sister2) :- parent(Sister1, Parent), parent(Sister2, Parent).
+```
+This results in bindings of:
+```
+{Sister1=anne,Parent=patrick,Sister2=anne}
+{Sister1=anne,Parent=patrick,Sister2=emily}
+{Sister1=anne,Parent=patrick,Sister2=charlotte}
+{Sister1=emily,Parent=patrick,Sister2=anne}
+{Sister1=emily,Parent=patrick,Sister2=emily}
+{Sister1=emily,Parent=patrick,Sister2=charlotte}
+{Sister1=charlotte,Parent=patrick,Sister2=anne}
+{Sister1=charlotte,Parent=patrick,Sister2=emily}
+{Sister1=charlotte,Parent=patrick,Sister2=charlotte}
+```
+
+The `sister` property is symmetric, so having both `sister(anne,emily)` and `sister(emily,anne)` is perfectly acceptable. However, the property is not reflexive, meaning that we don't want `sister(anne,anne).` The duplicates can be removed with a filter:
+
+```
+sister(Sister1, Sister2) :- parent(Sister1, Parent), parent(Sister2, Parent), Sister1 != Sister2.
+```
+
+This has the following bindings:
+```
+{Sister1=anne,Parent=patrick,Sister2=emily}
+{Sister1=anne,Parent=patrick,Sister2=charlotte}
+{Sister1=emily,Parent=patrick,Sister2=anne}
+{Sister1=emily,Parent=patrick,Sister2=charlotte}
+{Sister1=charlotte,Parent=patrick,Sister2=anne}
+{Sister1=charlotte,Parent=patrick,Sister2=emily}
+```
+
+Leading to results of:
+```
+sister(anne,emily).
+sister(anne,charlotte).
+sister(emily,anne).
+sister(emily,charlotte).
+sister(charlotte,anne).
+sister(charlotte,emily).
 ```
